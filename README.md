@@ -181,7 +181,7 @@ permite testar a próxima etapa antes de integrá-la.
 | `projeto/00-ambiente` | `00` | `make test ETAPA=00` | planta e build inicial |
 | `projeto/01-aquisicao` | `01` | `make test ETAPA=01` | anteriores + aquisição, falhas e testes autorais C++ |
 | `projeto/02-controle` | `02` | `make test ETAPA=02` | anteriores + comando e confirmação da planta |
-| `projeto/03-supervisor` | `03` | `make test ETAPA=03` | anteriores + tela e testes autorais Python |
+| `projeto/03-testes-python` | `03` | `make test ETAPA=03` | anteriores + tela e testes autorais Python |
 | `projeto/04-entrega` | `03` | `make test ETAPA=03` | regressão completa e casos autorais |
 
 Na etapa 03, instale `requirements-dev.txt` e use
@@ -265,6 +265,37 @@ não provam a correção do controle, a aplicação de padrões, a qualidade da 
 a persistência nem o entendimento da equipe. Essas evidências dependem dos
 testes autorais, da inspeção do diff e da defesa. Workflows e testes são visíveis
 e editáveis no fork; CI verde não substitui a revisão técnica.
+
+### Matriz de testes autorais — Etapa 03
+
+| Objeto/método | Comportamento verificado | Teste autoral | Tipo de caso | Lacuna conhecida |
+|---|---|---|---|---|
+| `Alarmes::avaliar` | Identifica nível abaixo de 30% e acima de 80% | `autorais_alarmes` — testes 1 e 2 | Comum | Não verifica os valores exatos de 30% e 80% |
+| `Alarmes::avaliar` | Identifica temperatura acima de 35°C | `autorais_alarmes` — teste 3 | Comum | Não verifica a igualdade em 35°C |
+| `Alarmes::avaliar` | Identifica falhas nos sensores de nível e temperatura | `autorais_alarmes` — testes 4 e 5 | Falha | Não testa todas as combinações simultâneas de falhas |
+| `Alarmes::avaliar` | Não gera alarme em condições normais e identifica alarmes simultâneos | `autorais_alarmes` — testes 6 e 7 | Comum | Não verifica todas as combinações possíveis de alarmes |
+| `Alarmes::avaliar` | Define severidade de aviso e crítica | `autorais_alarmes` — teste 8 | Comum | Não verifica todas as severidades possíveis |
+| `Aquisicao::carregar` | Aceita JSON válido e recupera os dados | `autorais_aquisicao` — teste 1 | Comum | Não verifica todas as combinações de campos válidos |
+| `Aquisicao::carregar` | Rejeita leitura acima do limite e valor com tipo incorreto | `autorais_aquisicao` — testes 2 e 4 | Falha | Não testa todos os limites e tipos incorretos |
+| `Aquisicao::carregar` | Rejeita campo obrigatório ausente | `autorais_aquisicao` — teste 3 | Falha | Não verifica individualmente a ausência de todos os campos obrigatórios |
+| `Aquisicao::carregar` | Rejeita atuador acima do limite e estrutura incompleta | `autorais_aquisicao` — testes 5 e 6 | Falha | Não testa todos os limites dos atuadores |
+| `Aquisicao::carregar` | Rejeita JSON corrompido e arquivo inexistente | `autorais_aquisicao` — testes 7 e 8 | Falha | Não testa todas as possíveis falhas de leitura |
+| `Aquisicao::carregar` | Preserva o último resultado válido após rejeitar dados inválidos | `autorais_aquisicao` — testes 2 a 8 | Falha | Não verifica todas as situações de erro possíveis |
+| `Estado::salvar` e `Estado::carregar` | Salva e recupera o estado e o comando pendente | `autorais_estado` — testes 1 a 3 | Comum | Não testa todos os possíveis erros de gravação |
+| `Estado::mesmo_ciclo` e `Estado::atualizar_ciclo` | Reconhece o ciclo registrado e a mudança de sessão | `autorais_estado` — testes 4 e 7 | Comum | Não verifica todas as sequências de ciclos |
+| `Estado::confirmar_comando` | Não remove comando pendente com confirmação de ID anterior; remove com ID correto | `autorais_estado` — testes 5 e 6 | Fronteira | Não testa todas as sequências de confirmação |
+| `Estado::carregar` | Rejeita JSON corrompido e dados incoerentes | `autorais_estado` — testes 8 e 10 | Falha | Não verifica todos os campos e tipos inválidos |
+| `Estado::carregar` | Preserva o estado anterior após falha de carregamento | `autorais_estado` — testes 9 e 11 | Falha | Não testa todas as possíveis falhas de carregamento |
+| `PoliticaControle::calcular` | Liga e desliga os atuadores conforme as condições de controle | `autorais_politica` — testes 1 e 2 | Comum | Não verifica todas as combinações de entradas |
+| `PoliticaControle::calcular` | Mantém os atuadores ligados ou desligados na faixa intermediária | `autorais_politica` — testes 3 e 4 | Comum | Não verifica todas as combinações de estados anteriores |
+| `PoliticaControle::calcular` | Verifica as fronteiras de nível em 45% e 55% | `autorais_politica` — testes 5 e 6 | Fronteira | Não testa valores imediatamente abaixo e acima das fronteiras |
+| `PoliticaControle::calcular` | Verifica as fronteiras de temperatura em 28°C e 32°C | `autorais_politica` — testes 7 e 8 | Fronteira | Não testa valores imediatamente abaixo e acima das fronteiras |
+| `PoliticaControle::calcular` | Controla bomba e aquecedor de forma independente | `autorais_politica` — testes 9 e 10 | Comum | Não verifica todas as combinações possíveis |
+| `PoliticaControle::calcular` | Rejeita nível, temperatura e atuação atual fora dos limites | `autorais_politica` — testes 11 a 14 | Falha | Não testa todos os valores inválidos possíveis |
+| `PoliticaControle::calcular` | Rejeita valores não finitos, como NaN e infinito | `autorais_politica` — testes 15 e 16 | Falha | Não verifica todas as combinações de valores não finitos |
+| `RepositorioTelemetria.carregar()` | Lê telemetria válida e recupera sessão, ciclo e leituras | `autorais_supervisor.py` — `test_carrega_telemetria_valida` | Comum | Não verifica todos os campos opcionais |
+| `RepositorioTelemetria.carregar()` | Rejeita conteúdo que não seja um dicionário ou que tenha leituras em formato incorreto | `autorais_supervisor.py` — `test_rejeita_telemetria_que_nao_e_dicionario` e `test_rejeita_leituras_que_nao_sao_lista` | Falha | Não testa todas as estruturas inválidas possíveis |
+| `RepositorioTelemetria.carregar()` | Identifica JSON inválido e arquivo inexistente | `autorais_supervisor.py` — `test_rejeita_json_invalido` e `test_identifica_arquivo_inexistente` | Falha | Não verifica todas as possíveis falhas de leitura |
 
 ## 7. Padrões e organização
 
