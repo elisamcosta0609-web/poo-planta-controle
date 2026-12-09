@@ -337,3 +337,11 @@ sudo apt-get install -y nlohmann-json3-dev
 
 A biblioteca também é instalada automaticamente no GitHub Actions
 durante a execução dos testes.
+
+## Documentação do projeto
+
+O documento de decisões apresenta o cenário escolhido pela equipe,
+as variáveis monitoradas, os atuadores, os objetivos do controle
+e os limites da simulação.
+
+- [Documento de decisões do projeto](docs/DECISOES_DO_PROJETO.md)
