@@ -498,6 +498,7 @@ Os relatórios são disponibilizados em:
 build/relatorios/
 ```
 
+projeto/04-entrega
 A organização dos relatórios é:
 
 ```text
@@ -542,3 +543,15 @@ O projeto demonstra a aplicação prática de conceitos de engenharia de softwar
 **Elisa Moreira Costa**
 
 **Marina Moraes Silva**
+
+A biblioteca também é instalada automaticamente no GitHub Actions
+durante a execução dos testes.
+
+## Documentação do projeto
+
+O documento de decisões apresenta o cenário escolhido pela equipe,
+as variáveis monitoradas, os atuadores, os objetivos do controle
+e os limites da simulação.
+
+- [Documento de decisões do projeto](DECISOES_DO_PROJETO.md)
+
