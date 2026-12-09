@@ -344,4 +344,4 @@ O documento de decisões apresenta o cenário escolhido pela equipe,
 as variáveis monitoradas, os atuadores, os objetivos do controle
 e os limites da simulação.
 
-- [Documento de decisões do projeto](docs/DECISOES_DO_PROJETO.md)
+- [Documento de decisões do projeto](DECISOES_DO_PROJETO.md)
