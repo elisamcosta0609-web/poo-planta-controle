@@ -7,10 +7,18 @@ As classes e relações foram identificadas a partir do código-fonte
 do controlador e do supervisório.
 
 
+
 classDiagram
 direction TB
 
 namespace Controlador_CPP {
+
+    class MainCpp {
+        <<modulo main.cpp>>
+        +main()
+        +gravar_json()
+    }
+
     class Aquisicao {
         -validar(dados, erro) bool
         +carregar(caminho, dados, erro) bool
@@ -46,30 +54,18 @@ namespace Controlador_CPP {
         +bomba : double
         +aquecedor : double
     }
-
-    class MainCpp {
-        <<modulo: main.cpp>>
-        +main()
-        +gravar_json()
-    }
 }
 
 namespace Supervisao_Python {
+
+    class App {
+        <<modulo app.py>>
+        +main()
+    }
+
     class RepositorioTelemetria {
         -caminho : Path
         +__init__(caminho)
         +carregar() dict
     }
-
-    class App {
-        <<modulo: app.py>>
-        +main()
-    }
 }
-
-MainCpp ..> Aquisicao : utiliza
-MainCpp ..> Estado : utiliza
-MainCpp ..> Alarmes : utiliza
-MainCpp ..> PoliticaControle : utiliza
-PoliticaControle ..> ComandoAtuadores : preenche resultado
-App ..> RepositorioTelemetria : utiliza
